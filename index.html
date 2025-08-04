@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【活用事例】経理・秘書業務サポートシート - A社様</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .a4-sheet {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 10mm;
+            margin: 10mm auto;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 0.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        .section-title svg {
+            margin-right: 0.5rem;
+        }
+        .chart-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .chart-container {
+            position: relative;
+            height: 200px;
+            width: 200px;
+            flex-shrink: 0;
+        }
+        .legend-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            white-space: nowrap;
+        }
+        .legend-color-box {
+            width: 14px;
+            height: 14px;
+            margin-right: 0.5rem;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+        .plan-card {
+            background-color: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-width: 1px;
+            border-color: #e5e7eb;
+        }
+        .effect-list {
+            font-size: 0.8rem;
+            list-style-position: inside;
+        }
+        .effect-list li::before {
+            content: '✓';
+            color: #3b82f6;
+            font-weight: bold;
+            margin-right: 0.5em;
+        }
+
+        @media print {
+            body {
+                background-color: white;
+            }
+            .a4-sheet {
+                width: 100%;
+                min-height: initial;
+                margin: 0;
+                box-shadow: none;
+                padding: 10mm 5mm;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="a4-sheet">
+        <header class="text-center mb-5">
+            <h1 class="text-2xl font-bold text-blue-900">【ご活用事例】経理・秘書業務サポート</h1>
+            <p class="text-sm text-gray-500 mt-1">貴社との協業イメージを掴んでいただくためのサンプル資料です</p>
+        </header>
+
+        <main class="flex-grow">
+            <!-- 企業情報 & 課題 -->
+            <section class="mb-5">
+                <h2 class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                    クライアント概要
+                </h2>
+                <div class="grid grid-cols-4 gap-3 text-sm">
+                    <div class="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                        <h3 class="font-bold text-blue-800 mb-1">業種</h3>
+                        <p>医療系人材紹介</p>
+                    </div>
+                    <div class="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                        <h3 class="font-bold text-blue-800 mb-1">企業規模</h3>
+                        <p>約50名</p>
+                    </div>
+                    <div class="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                        <h3 class="font-bold text-blue-800 mb-1">担当者様</h3>
+                        <p>取締役</p>
+                    </div>
+                    <div class="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                        <h3 class="font-bold text-blue-800 mb-1">ご契約プラン</h3>
+                        <p>経理: 50h/月</p>
+                        <p>秘書: 20h/月</p>
+                    </div>
+                </div>
+                <div class="mt-3 bg-red-50 p-3 rounded-lg border border-red-200">
+                    <h3 class="font-bold text-red-800 mb-2">導入前の課題</h3>
+                    <ul class="list-disc list-inside text-sm text-red-700">
+                        <li>経理担当者の急な離職により、業務がブラックボックス化</li>
+                        <li>業務マニュアルが一切なく、業務の属人化が深刻</li>
+                        <li>事業拡大のスピードにバックオフィス体制が追いついていない</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 使用ツール -->
+            <section class="mb-5">
+                <h2 class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    使用ツール
+                </h2>
+                <div class="flex flex-wrap gap-2 text-sm">
+                    <p class="bg-gray-100 py-1 px-3 rounded-full font-semibold border">会計：freee会計</p>
+                    <p class="bg-gray-100 py-1 px-3 rounded-full font-semibold border">請求書：バクラク請求書</p>
+                    <p class="bg-gray-100 py-1 px-3 rounded-full font-semibold border">経費精算：バクラク経費精算</p>
+                </div>
+            </section>
+
+            <!-- 対応タスク & 時間の内訳 -->
+            <section>
+                <h2 class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" /></svg>
+                    月間稼働時間の内訳と主な導入効果
+                </h2>
+                <div class="grid grid-cols-1 gap-4">
+                    <!-- 経理プラン -->
+                    <div class="plan-card">
+                        <h3 class="font-bold text-center text-lg text-blue-800">経理プラン</h3>
+                        <div class="chart-wrapper">
+                            <div class="chart-container">
+                                <canvas id="accPlanChart"></canvas>
+                            </div>
+                            <div>
+                                <div id="accPlanLegend" class="legend-container mb-4"></div>
+                                <div class="pl-1">
+                                    <h4 class="font-bold text-sm text-blue-800 mb-2">主な導入効果</h4>
+                                    <ul class="effect-list space-y-1">
+                                        <li>マニュアル作成からの伴走で業務を仕組み化</li>
+                                        <li>担当者がコア業務（ルール作り等）に専念</li>
+                                        <li>業務上の違和感を積極的に指摘・改善</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 秘書オプション -->
+                    <div class="plan-card">
+                        <h3 class="font-bold text-center text-lg text-blue-800">秘書オプション</h3>
+                        <div class="chart-wrapper">
+                             <div class="chart-container">
+                                <canvas id="secretaryPlanChart"></canvas>
+                            </div>
+                            <div>
+                                <div id="secretaryPlanLegend" class="legend-container mb-4"></div>
+                                 <div class="pl-1">
+                                    <h4 class="font-bold text-sm text-blue-800 mb-2">主な導入効果</h4>
+                                    <ul class="effect-list space-y-1">
+                                        <li>定型業務を委託し、担当者の負担を軽減</li>
+                                        <li>外部連携で社内の申請・処理ルールが徹底</li>
+                                        <li>専門スタッフによるミス削減と品質向上</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const chartColors = ['#1e3a8a', '#3b82f6', '#60a5fa', '#93c5fd', '#bfdbfe'];
+
+        const centerTextPlugin = {
+            id: 'centerText',
+            afterDraw: (chart) => {
+                const centerConfig = chart.config.options.plugins.centerText;
+                if (!centerConfig || !centerConfig.display) {
+                    return;
+                }
+                const ctx = chart.ctx;
+                ctx.save();
+                
+                const centerX = (chart.chartArea.left + chart.chartArea.right) / 2;
+                const centerY = (chart.chartArea.top + chart.chartArea.bottom) / 2;
+                
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                ctx.font = `${centerConfig.fontStyle || 'bold'} ${centerConfig.fontSize || '24px'} ${centerConfig.fontFamily || 'Noto Sans JP'}`;
+                ctx.fillStyle = centerConfig.color || '#1e3a8a';
+                ctx.fillText(centerConfig.text, centerX, centerY - 10);
+
+                ctx.font = `normal ${centerConfig.subFontSize || '12px'} ${centerConfig.fontFamily || 'Noto Sans JP'}`;
+                ctx.fillStyle = centerConfig.subColor || '#6b7280';
+                ctx.fillText(centerConfig.subText, centerX, centerY + 15);
+                
+                ctx.restore();
+            }
+        };
+        Chart.register(centerTextPlugin);
+
+        function createLegend(chart, legendContainerId) {
+            const legendContainer = document.getElementById(legendContainerId);
+            legendContainer.innerHTML = '';
+            const chartData = chart.data;
+            chartData.labels.forEach((label, i) => {
+                const color = chartData.datasets[0].backgroundColor[i];
+                const value = chartData.datasets[0].data[i];
+                const item = document.createElement('div');
+                item.className = 'legend-item';
+                item.innerHTML = `<div class="legend-color-box" style="background-color:${color}"></div> <span>${label} (${value}%)</span>`;
+                legendContainer.appendChild(item);
+            });
+        }
+
+        const commonOptions = (centerText, subText) => ({
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '65%',
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    enabled: false
+                },
+                centerText: {
+                    display: true,
+                    text: centerText,
+                    subText: subText,
+                }
+            }
+        });
+
+        const accPlanConfig = {
+            type: 'doughnut',
+            data: {
+                labels: ['freee仕訳', 'バクラク請求書', '振込データ作成', '経費精算', 'その他'],
+                datasets: [{
+                    data: [31.4, 28.6, 17.1, 11.4, 11.4],
+                    backgroundColor: chartColors,
+                    borderWidth: 4,
+                    borderColor: '#fff'
+                }]
+            },
+            options: commonOptions('50h', '契約時間/月')
+        };
+        const accPlanChart = new Chart(document.getElementById('accPlanChart'), accPlanConfig);
+        createLegend(accPlanChart, 'accPlanLegend');
+
+        const secretaryPlanConfig = {
+            type: 'doughnut',
+            data: {
+                labels: ['請求書発行', 'キャンセル対応', '証憑取得', 'その他'],
+                datasets: [{
+                    data: [66.7, 20.0, 10.0, 3.3],
+                    backgroundColor: chartColors.slice(0, 4),
+                    borderWidth: 4,
+                    borderColor: '#fff'
+                }]
+            },
+            options: commonOptions('20h', '契約時間/月')
+        };
+        const secretaryPlanChart = new Chart(document.getElementById('secretaryPlanChart'), secretaryPlanConfig);
+        createLegend(secretaryPlanChart, 'secretaryPlanLegend');
+    </script>
+</body>
+</html>
